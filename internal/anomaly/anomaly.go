@@ -46,7 +46,7 @@ func (d *Detector) PriceFluctuation(gold model.GoldPrice) []model.Anomaly {
 		return nil
 	}
 	delta := (gold.PricePerGram - gold.PrevClose) / gold.PrevClose
-	if abs(delta) >= d.Rules.PriceFluctuationThreshold {
+	if abs(delta) > d.Rules.PriceFluctuationThreshold {
 		return []model.Anomaly{{
 			Type:     model.AnomalyPriceFluctuation,
 			Severity: model.SeverityCritical,
